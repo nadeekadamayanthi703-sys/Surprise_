@@ -1,0 +1,1550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Surprise For You! 🎁</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 52%, #fbc2eb 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      margin: 0;
+    }
+
+    .script-font {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Smooth screen transitions */
+    .screen {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .screen-hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      display: none !important;
+    }
+
+    /* ========================================================= */
+    /* ANGRY GUARD CAT WITH SWORD ANIMATIONS                     */
+    /* ========================================================= */
+    @keyframes guardCatCharge {
+      0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.45) rotate(-8deg);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.08) rotate(3deg);
+      }
+      75% {
+        transform: translateY(2px) scale(0.97) rotate(-2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes swordSlashSwing {
+      0% {
+        transform: rotate(-42deg) scale(0.95);
+      }
+      35% {
+        transform: rotate(34deg) scale(1.1);
+      }
+      65% {
+        transform: rotate(-16deg) scale(1.02);
+      }
+      100% {
+        transform: rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes slashArcFlash {
+      0% {
+        opacity: 0;
+        stroke-dashoffset: 180;
+      }
+      30% {
+        opacity: 1;
+        stroke-dashoffset: 40;
+      }
+      100% {
+        opacity: 0;
+        stroke-dashoffset: -140;
+      }
+    }
+
+    @keyframes guardPuffShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px) rotate(-1deg); }
+      40% { transform: translateX(5px) rotate(1deg); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .guard-cat-active {
+      animation: guardCatCharge 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .guard-cat-shake {
+      animation: guardPuffShake 0.45s ease-in-out;
+    }
+
+    .sword-arm {
+      transform-box: fill-box;
+      transform-origin: 20% 80%;
+    }
+
+    .guard-cat-active .sword-arm,
+    .guard-cat-shake .sword-arm {
+      animation: swordSlashSwing 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slash-arc {
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      opacity: 0;
+    }
+
+    .guard-cat-active .slash-arc,
+    .guard-cat-shake .slash-arc {
+      animation: slashArcFlash 0.6s ease-out forwards;
+    }
+
+    /* ========================================================= */
+    /* DELIVERY CAT ENTRANCE & IDLE ANIMATIONS                   */
+    /* ========================================================= */
+    @keyframes catRunIn {
+      0% {
+        transform: translateX(-115vw) scaleX(1);
+        opacity: 0.2;
+      }
+      65% {
+        transform: translateX(14px) scaleX(1);
+        opacity: 1;
+      }
+      82% {
+        transform: translateX(-8px) scaleX(1);
+      }
+      100% {
+        transform: translateX(0) scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes catBob {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes legStrideA {
+      0%, 100% {
+        transform: rotate(22deg);
+      }
+      50% {
+        transform: rotate(-24deg);
+      }
+    }
+
+    @keyframes legStrideB {
+      0%, 100% {
+        transform: rotate(-24deg);
+      }
+      50% {
+        transform: rotate(22deg);
+      }
+    }
+
+    @keyframes pawOffer {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-5px) rotate(-6deg);
+      }
+    }
+
+    @keyframes tailWag {
+      0%, 100% {
+        transform: rotate(-14deg);
+      }
+      50% {
+        transform: rotate(18deg);
+      }
+    }
+
+    @keyframes earTwitch {
+      0%, 88%, 100% {
+        transform: rotate(0deg);
+      }
+      93% {
+        transform: rotate(-9deg);
+      }
+      97% {
+        transform: rotate(5deg);
+      }
+    }
+
+    @keyframes eyeBlink {
+      0%, 94%, 100% {
+        transform: scaleY(1);
+      }
+      97% {
+        transform: scaleY(0.08);
+      }
+    }
+
+    .cat-stage-enter .cat-runner {
+      animation: catRunIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cat-bob {
+      animation: catBob 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .leg-a {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: legStrideA 0.45s ease-in-out infinite;
+    }
+
+    .leg-b {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: legStrideB 0.45s ease-in-out infinite;
+    }
+
+    .cat-settled .leg-a,
+    .cat-settled .leg-b {
+      animation: none;
+      transform: rotate(0deg);
+    }
+
+    .paw-offer {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pawOffer 1.5s ease-in-out infinite;
+    }
+
+    .cat-tail {
+      transform-box: fill-box;
+      transform-origin: bottom left;
+      animation: tailWag 1.3s ease-in-out infinite;
+    }
+
+    .cat-ear-left {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: earTwitch 3.4s ease-in-out infinite;
+    }
+
+    .cat-ear-right {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: earTwitch 3.4s ease-in-out 0.6s infinite;
+    }
+
+    .cat-eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: eyeBlink 4.2s ease-in-out infinite;
+    }
+
+    /* Envelope & Sliding Letter Animation */
+    .envelope-box {
+      position: relative;
+      width: 270px;
+      height: 175px;
+      margin: 0 auto;
+      cursor: pointer;
+      perspective: 900px;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-box:hover {
+      transform: scale(1.03);
+    }
+
+    @media (min-width: 640px) {
+      .envelope-box {
+        width: 300px;
+        height: 190px;
+      }
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: #f45b7d;
+      border-radius: 14px;
+      box-shadow: 0 18px 34px rgba(190, 24, 93, 0.28);
+      z-index: 1;
+    }
+
+    /* Letter peeking & sliding up out of the envelope */
+    .sliding-letter {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 12px;
+      height: 150px;
+      background: #fffdf9;
+      border: 2px solid #fbcfe8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.18);
+      z-index: 2;
+      transform: translateY(14px);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, box-shadow 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .envelope-box.opening .sliding-letter,
+    .envelope-box.opened .sliding-letter {
+      transform: translateY(-115px) scale(1.04);
+      box-shadow: 0 18px 36px rgba(225, 29, 72, 0.28);
+      z-index: 6;
+    }
+
+    /* Front pocket of the envelope */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 135px solid #ff85a1;
+      border-right: 135px solid #ff85a1;
+      border-bottom: 98px solid #ff6b8b;
+      border-top: 78px solid transparent;
+    }
+
+    @media (min-width: 640px) {
+      .envelope-front::before {
+        border-left: 150px solid #ff85a1;
+        border-right: 150px solid #ff85a1;
+        border-bottom: 106px solid #ff6b8b;
+        border-top: 84px solid transparent;
+      }
+    }
+
+    /* Top flap that swings open */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 135px solid transparent;
+      border-right: 135px solid transparent;
+      border-top: 100px solid #e11d48;
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .envelope-flap {
+        border-left: 150px solid transparent;
+        border-right: 150px solid transparent;
+        border-top: 108px solid #e11d48;
+      }
+    }
+
+    .envelope-box.opening .envelope-flap,
+    .envelope-box.opened .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    .seal-badge {
+      position: absolute;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      font-size: 1.5rem;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .seal-badge {
+        top: 80px;
+      }
+    }
+
+    .envelope-box.opening .seal-badge,
+    .envelope-box.opened .seal-badge {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.4);
+    }
+
+    /* Card popup reveal */
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(45px) scale(0.88);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-reveal {
+      animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Blinking typewriter cursor */
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: #e11d48;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: cursorBlink 0.75s step-end infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake-error {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    /* ========================================================= */
+    /* 12-SECOND AUTO-EXPLOSION & RESET VISUALS                  */
+    /* ========================================================= */
+    @keyframes shockwaveExpand {
+      0% {
+        width: 24px;
+        height: 24px;
+        opacity: 0.95;
+        border-width: 14px;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+      70% {
+        opacity: 0.65;
+        border-width: 5px;
+      }
+      100% {
+        width: 150vmax;
+        height: 150vmax;
+        opacity: 0;
+        border-width: 1px;
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+    }
+
+    @keyframes burstFlashFade {
+      0% {
+        opacity: 0.92;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes cardBlastAway {
+      0% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        filter: brightness(1);
+      }
+      25% {
+        opacity: 1;
+        transform: scale(1.06) rotate(-2deg);
+        filter: brightness(1.65);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.38) rotate(8deg);
+        filter: brightness(2.4);
+      }
+    }
+
+    #explosion-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 75;
+      overflow: hidden;
+    }
+
+    .explosion-flash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #fffbeb 0%, #fda4af 45%, #e11d48 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 76;
+    }
+
+    .explosion-flash.active {
+      animation: burstFlashFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .explosion-shockwave {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 14px solid #fb7185;
+      box-shadow: 0 0 35px rgba(251, 113, 133, 0.85), inset 0 0 25px rgba(253, 224, 71, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 77;
+    }
+
+    .explosion-shockwave.active {
+      animation: shockwaveExpand 0.85s cubic-bezier(0.12, 0.82, 0.25, 1) forwards;
+    }
+
+    .card-blast-away {
+      animation: cardBlastAway 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+  <!-- Confetti overlay canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Explosion shockwave & flash overlay -->
+  <div id="explosion-overlay" aria-hidden="true">
+    <div id="explosion-flash" class="explosion-flash"></div>
+    <div id="explosion-shockwave" class="explosion-shockwave"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 1: PASSWORD LOCK SCREEN WITH SWORD GUARD CAT       -->
+  <!-- ========================================================= -->
+  <section id="password-screen" class="screen w-full max-w-sm bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-pink-100 p-6 sm:p-8 text-center relative z-20 overflow-visible">
+    <!-- Angry Sword-Wielding Guard Cat Container (Hidden until wrong password) -->
+    <div id="sword-cat-alert" class="hidden mb-4">
+      <div id="sword-cat-visual" class="w-48 sm:w-52 mx-auto -mt-4">
+        <svg viewBox="0 0 320 220" class="w-full h-auto drop-shadow-lg" role="img" aria-label="Fierce guard cat wielding a sword">
+          <!-- Dramatic Sword Slash Arc -->
+          <path
+            class="slash-arc"
+            d="M 185 20 Q 295 55 275 168"
+            fill="none"
+            stroke="#fbbf24"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <path
+            class="slash-arc"
+            d="M 195 32 Q 282 62 264 156"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+
+          <!-- Puffed-up Angry Tail -->
+          <path
+            d="M 78 165 C 25 150, 22 92, 55 82 C 74 76, 76 105, 62 122"
+            fill="none"
+            stroke="#1e293b"
+            stroke-width="16"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 78 165 C 25 150, 22 92, 55 82 C 74 76, 76 105, 62 122"
+            fill="none"
+            stroke="#f8fafc"
+            stroke-width="10"
+            stroke-linecap="round"
+          />
+
+          <!-- Guard Cat Stance Legs -->
+          <rect x="88" y="164" width="22" height="34" rx="11" fill="#f1f5f9" stroke="#1e293b" stroke-width="3.5" transform="rotate(10 99 164)" />
+          <rect x="164" y="164" width="22" height="34" rx="11" fill="#f1f5f9" stroke="#1e293b" stroke-width="3.5" transform="rotate(-12 175 164)" />
+
+          <!-- Guard Cat Torso -->
+          <ellipse cx="135" cy="156" rx="58" ry="36" fill="#ffffff" stroke="#1e293b" stroke-width="4" />
+          <!-- Heroic Red Scarf / Cape -->
+          <path d="M 88 128 Q 135 144 182 128 L 174 146 Q 135 158 96 146 Z" fill="#e11d48" stroke="#1e293b" stroke-width="3" />
+          <polygon points="94,142 66,166 86,172 104,148" fill="#be123c" stroke="#1e293b" stroke-width="2.5" />
+
+          <!-- Left Front Paw -->
+          <ellipse cx="102" cy="166" rx="15" ry="11" fill="#ffffff" stroke="#1e293b" stroke-width="3.5" />
+
+          <!-- Angry Cat Head -->
+          <g transform="translate(76, 16)">
+            <!-- Flattened Angry Ears -->
+            <polygon points="14,72 6,22 58,48" fill="#ffffff" stroke="#1e293b" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="21,64 16,33 49,49" fill="#fda4af" />
+            <polygon points="122,72 130,22 78,48" fill="#ffffff" stroke="#1e293b" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="115,64 120,33 87,49" fill="#fda4af" />
+
+            <!-- Head -->
+            <ellipse cx="68" cy="78" rx="58" ry="48" fill="#ffffff" stroke="#1e293b" stroke-width="4" />
+
+            <!-- Anime Anger Vein Mark -->
+            <path d="M 98 44 L 103 49 L 108 44 M 98 55 L 103 50 L 108 55" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- Fierce Eyes -->
+            <circle cx="46" cy="76" r="8.5" fill="#dc2626" />
+            <circle cx="46" cy="76" r="4" fill="#1e293b" />
+            <circle cx="49" cy="73" r="2.2" fill="#ffffff" />
+
+            <circle cx="90" cy="76" r="8.5" fill="#dc2626" />
+            <circle cx="90" cy="76" r="4" fill="#1e293b" />
+            <circle cx="93" cy="73" r="2.2" fill="#ffffff" />
+
+            <!-- Furrowed Angry Eyebrows -->
+            <line x1="33" y1="61" x2="58" y2="70" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="103" y1="61" x2="78" y2="70" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- Nose & Hissing Fanged Mouth -->
+            <polygon points="63,84 73,84 68,90" fill="#fb7185" />
+            <path d="M 52 102 Q 68 88 84 102 Q 68 112 52 102 Z" fill="#9f1239" stroke="#1e293b" stroke-width="2.8" />
+            <!-- Cute Sharp Fangs -->
+            <polygon points="57,96 61,103 64,95" fill="#ffffff" />
+            <polygon points="72,95 75,103 79,96" fill="#ffffff" />
+
+            <!-- Bristling Whiskers -->
+            <line x1="-2" y1="74" x2="22" y2="80" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="-2" y1="88" x2="22" y2="87" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="138" y1="74" x2="114" y2="80" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="138" y1="88" x2="114" y2="87" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Right Paw Wielding Gleaming Sword -->
+          <g class="sword-arm">
+            <!-- Sword Blade -->
+            <polygon
+              points="196,136 276,34 294,24 286,44 206,146"
+              fill="#e2e8f0"
+              stroke="#1e293b"
+              stroke-width="3.2"
+              stroke-linejoin="round"
+            />
+            <!-- Blade Shine Ridge -->
+            <line x1="202" y1="140" x2="287" y2="31" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Golden Crossguard -->
+            <rect
+              x="184"
+              y="134"
+              width="34"
+              height="9"
+              rx="4"
+              transform="rotate(38 201 138)"
+              fill="#f59e0b"
+              stroke="#1e293b"
+              stroke-width="2.8"
+            />
+            <!-- Sword Hilt & Pommel -->
+            <rect
+              x="174"
+              y="148"
+              width="20"
+              height="9"
+              rx="3"
+              transform="rotate(-52 184 152)"
+              fill="#78350f"
+              stroke="#1e293b"
+              stroke-width="2.5"
+            />
+            <circle cx="174" cy="164" r="6" fill="#f59e0b" stroke="#1e293b" stroke-width="2.5" />
+            <!-- Cat Paw Gripping Hilt -->
+            <ellipse cx="188" cy="148" rx="15" ry="12" fill="#ffffff" stroke="#1e293b" stroke-width="3.5" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Dramatic Warning Speech Bubble -->
+      <div class="relative bg-rose-600 text-white font-extrabold text-sm sm:text-base px-4 py-3 rounded-2xl shadow-lg border-2 border-amber-300 mt-1">
+        <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-rose-600 border-t-2 border-l-2 border-amber-300 rotate-45"></div>
+        ⚔️ "Get awayyyy you are not fungi!" 😾
+      </div>
+    </div>
+
+    <!-- Default Lock Header (Hidden once the angry guard cat takes over) -->
+    <div id="lock-header">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center text-3xl shadow-inner">
+        🔒
+      </div>
+      <h1 class="text-2xl font-bold text-slate-800 mb-1">LOCKED!</h1>
+      <p class="text-slate-500 text-sm mb-5">If you are fungi get in , if you are a monkey get awayyyy!.</p>
+    </div>
+
+    <form id="password-form" class="space-y-3">
+      <input
+        id="password-input"
+        type="password"
+        placeholder="Enter password..."
+        autocomplete="off"
+        class="w-full px-4 py-3 rounded-2xl border-2 border-pink-200 focus:border-rose-400 focus:outline-none text-center text-slate-700 font-semibold tracking-wider transition"
+      />
+      <p id="password-error" class="text-rose-600 text-xs font-semibold hidden">
+        🚫 Intruder detected! Only the real fungi may pass!
+      </p>
+      <button
+        type="submit"
+        class="w-full py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 active:scale-[0.98] text-white font-semibold shadow-lg shadow-rose-200 transition cursor-pointer"
+      >
+        DONE
+      </button>
+    </form>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 2: CAT ENTERS CARRYING ENVELOPE & LETTER SLIDES    -->
+  <!-- ========================================================= -->
+  <section id="screen-2" class="screen screen-hidden w-full max-w-xl flex flex-col items-center justify-center text-center relative z-10 py-4">
+    <div id="cat-stage" class="w-full flex flex-col items-center">
+      <!-- Animated SVG Cat Running In & Presenting Envelope -->
+      <div class="cat-runner w-full max-w-[290px] sm:max-w-[330px] flex justify-center">
+        <svg viewBox="0 0 320 230" class="w-full h-auto drop-shadow-md" role="img" aria-label="Cute cat bringing a surprise envelope">
+          <g class="cat-bob">
+            <!-- Wagging Tail -->
+            <path
+              class="cat-tail"
+              d="M 78 166 C 34 162, 22 118, 48 102 C 62 93, 72 110, 58 122"
+              fill="none"
+              stroke="#334155"
+              stroke-width="11"
+              stroke-linecap="round"
+            />
+            <path
+              class="cat-tail"
+              d="M 78 166 C 34 162, 22 118, 48 102 C 62 93, 72 110, 58 122"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="6.5"
+              stroke-linecap="round"
+            />
+
+            <!-- Back Legs (Animated stride when entering) -->
+            <g class="leg-b">
+              <rect x="92" y="162" width="20" height="36" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="3.5" />
+            </g>
+            <g class="leg-a">
+              <rect x="176" y="162" width="20" height="36" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="3.5" />
+            </g>
+
+            <!-- Cat Torso -->
+            <ellipse cx="145" cy="154" rx="64" ry="38" fill="#ffffff" stroke="#334155" stroke-width="4" />
+            <!-- Soft Pink Belly Patch -->
+            <ellipse cx="152" cy="162" rx="34" ry="18" fill="#ffe4e6" opacity="0.75" />
+
+            <!-- Front Legs (Animated stride + offering gesture) -->
+            <g class="leg-a">
+              <rect x="114" y="166" width="22" height="36" rx="11" fill="#ffffff" stroke="#334155" stroke-width="3.5" />
+            </g>
+            <g class="paw-offer">
+              <ellipse cx="204" cy="168" rx="17" ry="12" fill="#ffffff" stroke="#334155" stroke-width="3.5" />
+              <circle cx="212" cy="167" r="4" fill="#fda4af" />
+            </g>
+
+            <!-- Cat Head Group -->
+            <g transform="translate(88, 12)">
+              <!-- Left Ear -->
+              <g class="cat-ear-left">
+                <polygon points="22,68 32,12 72,50" fill="#ffffff" stroke="#334155" stroke-width="4" stroke-linejoin="round" />
+                <polygon points="31,60 37,24 61,49" fill="#fda4af" />
+              </g>
+
+              <!-- Right Ear -->
+              <g class="cat-ear-right">
+                <polygon points="138,68 128,12 88,50" fill="#ffffff" stroke="#334155" stroke-width="4" stroke-linejoin="round" />
+                <polygon points="129,60 123,24 99,49" fill="#fda4af" />
+              </g>
+
+              <!-- Head Shape -->
+              <ellipse cx="80" cy="78" rx="64" ry="52" fill="#ffffff" stroke="#334155" stroke-width="4" />
+
+              <!-- Rosy Cheeks -->
+              <ellipse cx="38" cy="90" rx="11" ry="6.5" fill="#fda4af" opacity="0.75" />
+              <ellipse cx="122" cy="90" rx="11" ry="6.5" fill="#fda4af" opacity="0.75" />
+
+              <!-- Eyes -->
+              <g class="cat-eyes">
+                <circle cx="55" cy="74" r="8.5" fill="#1e293b" />
+                <circle cx="58" cy="71" r="3" fill="#ffffff" />
+                <circle cx="105" cy="74" r="8.5" fill="#1e293b" />
+                <circle cx="108" cy="71" r="3" fill="#ffffff" />
+              </g>
+
+              <!-- Cute Nose & Smile -->
+              <polygon points="75,85 85,85 80,91" fill="#fb7185" />
+              <path
+                d="M 67 95 Q 73.5 102 80 91 Q 86.5 102 93 95"
+                fill="none"
+                stroke="#334155"
+                stroke-width="3.2"
+                stroke-linecap="round"
+              />
+
+              <!-- Whiskers -->
+              <line x1="4" y1="76" x2="28" y2="80" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="4" y1="88" x2="28" y2="88" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="156" y1="76" x2="132" y2="80" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="156" y1="88" x2="132" y2="88" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Speech / Instruction Bubble -->
+      <div class="bg-white/95 text-rose-600 font-semibold text-sm sm:text-base px-5 py-2.5 rounded-full shadow-md border border-pink-100 -mt-2 mb-6 flex items-center gap-2">
+        <span>🐾 Meow! I brought a letter for you! Tap the envelope to open it.</span>
+        <button
+          id="meow-replay-btn"
+          type="button"
+          title="Play Meow"
+          class="ml-1 w-7 h-7 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-600 flex items-center justify-center text-xs transition cursor-pointer"
+        >
+          🔊
+        </button>
+      </div>
+
+      <!-- Interactive Envelope with Letter Sliding Out -->
+      <div id="envelope" class="envelope-box" role="button" tabindex="0" aria-label="Open birthday envelope">
+        <div class="envelope-back"></div>
+
+        <!-- Sliding Letter inside the Envelope -->
+        <div class="sliding-letter">
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-500">💌 Special Letter</span>
+          <p class="script-font text-2xl text-rose-600 mt-1">Happy Birthday!</p>
+          <span class="text-[11px] text-slate-500 mt-0.5">Sliding out...</span>
+        </div>
+
+        <div class="envelope-flap"></div>
+        <div class="seal-badge">❤️</div>
+        <div class="envelope-front"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 3: FULL BIRTHDAY CARD MODAL WITH PHOTO & WISHES      -->
+  <!-- ========================================================= -->
+  <div id="card-modal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <article id="card-article" class="card-reveal bg-white w-full max-w-md rounded-3xl shadow-2xl border-4 border-pink-200 p-6 sm:p-8 text-center max-h-[90vh] overflow-y-auto relative">
+      <button
+        id="close-card-btn"
+        type="button"
+        aria-label="Close card"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pink-50 hover:bg-pink-100 text-rose-500 font-bold flex items-center justify-center transition cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <!-- Subtle Auto-Reset Countdown Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold mb-3">
+        
+      
+      </div>
+
+      <!-- Photo Slot -->
+      <div class="w-32 h-32 sm:w-36 sm:h-36 mx-auto mb-4 rounded-full border-4 border-rose-400 shadow-lg overflow-hidden bg-pink-50 flex items-center justify-center">
+        <img
+          id="birthday-photo"
+          src='https://drive.google.com/file/d/1Wj6bVCkatN3O8QYSd1DPlT94y_gOtQH1/view?usp=drivesdk'
+          onerror="this.onerror=null;this.src='https://placehold.co/300x300/ffe4e6/e11d48?text=Birthday+Photo';"
+          alt="Birthday Celebration Photo"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Birthday Heading & Typewriter Wish Message -->
+      <h2 id="wish-heading" class="script-font text-4xl sm:text-5xl text-rose-600 mb-3">
+        Happy Birthday! 
+      </h2>
+
+      <p
+        id="wish-message"
+        data-wish = 'Happy birthday, Fungi! Congrats on surviving another year without being committed to a psych ward.'
+        class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5 min-h-[5.5rem]"
+      ></p>
+
+      <div id="wish-signature" class="text-rose-500 font-semibold text-sm sm:text-base mb-6 opacity-0 transition-opacity duration-500">
+        With lots of love &amp; best wishes ❤️
+      </div>
+
+      <!-- Audio Track -->
+      <audio id="birthday-song-audio" preload="auto" src="karoke.mp3"></audio>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        
+      </div>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const SECRET_PASSWORD = "Imfungi";
+
+        const passwordScreen = document.getElementById("password-screen");
+        const passwordForm = document.getElementById("password-form");
+        const passwordInput = document.getElementById("password-input");
+        const passwordError = document.getElementById("password-error");
+        const lockHeader = document.getElementById("lock-header");
+        const swordCatAlert = document.getElementById("sword-cat-alert");
+        const swordCatVisual = document.getElementById("sword-cat-visual");
+
+        const screen2 = document.getElementById("screen-2");
+        const catStage = document.getElementById("cat-stage");
+        const envelope = document.getElementById("envelope");
+        const cardModal = document.getElementById("card-modal");
+        const cardArticle = document.getElementById("card-article");
+        const autoResetCountdownEl = document.getElementById("auto-reset-countdown");
+        const explosionFlashEl = document.getElementById("explosion-flash");
+        const explosionShockwaveEl = document.getElementById("explosion-shockwave");
+        const closeCardBtn = document.getElementById("close-card-btn");
+        const replayBtn = document.getElementById("replay-btn");
+        const meowReplayBtn = document.getElementById("meow-replay-btn");
+        const musicToggleBtn = document.getElementById("music-toggle-btn");
+        const birthdaySongAudio = document.getElementById("birthday-song-audio");
+        const wishMessageEl = document.getElementById("wish-message");
+        const wishSignatureEl = document.getElementById("wish-signature");
+        const confettiCanvas = document.getElementById("confetti-canvas");
+        const ctx = confettiCanvas.getContext("2d");
+
+        const AUTO_RESET_SECONDS = 11;
+
+        let isEnvelopeOpening = false;
+        let isExploding = false;
+        let confettiAnimationId = null;
+        let typewriterTimer = null;
+        let songTimeouts = [];
+        let autoResetTimeoutId = null;
+        let countdownIntervalId = null;
+        let sharedAudioCtx = null;
+
+        /**
+         * Clears the 12-second auto-reset timeout and countdown display interval safely.
+         */
+        function clearAutoResetTimer() {
+          if (autoResetTimeoutId) {
+            clearTimeout(autoResetTimeoutId);
+            autoResetTimeoutId = null;
+          }
+          if (countdownIntervalId) {
+            clearInterval(countdownIntervalId);
+            countdownIntervalId = null;
+          }
+          if (autoResetCountdownEl) {
+            autoResetCountdownEl.textContent = `${AUTO_RESET_SECONDS}s`;
+          }
+        }
+
+        /**
+         * Stops confetti animation and clears the canvas.
+         */
+        function stopConfetti() {
+          if (confettiAnimationId) {
+            cancelAnimationFrame(confettiAnimationId);
+            confettiAnimationId = null;
+          }
+          if (ctx && confettiCanvas) {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          }
+        }
+
+        /**
+         * Creates or unlocks the shared Web Audio API context on user interaction.
+         */
+        function unlockAudioContext() {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!sharedAudioCtx) {
+            sharedAudioCtx = new AudioCtx();
+          }
+          if (sharedAudioCtx.state === "suspended") {
+            sharedAudioCtx.resume().catch(() => {});
+          }
+          return sharedAudioCtx;
+        }
+
+        /**
+         * Synthesizes a dramatic burst / explosion sound using Web Audio API.
+         */
+        function playExplosionBurstSound() {
+          try {
+            const audioCtx = unlockAudioContext();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+
+            // 1. Low sub-bass punch / boom
+            const subOsc = audioCtx.createOscillator();
+            subOsc.type = "sine";
+            subOsc.frequency.setValueAtTime(145, now);
+            subOsc.frequency.exponentialRampToValueAtTime(34, now + 0.65);
+
+            const subGain = audioCtx.createGain();
+            subGain.gain.setValueAtTime(0.001, now);
+            subGain.gain.linearRampToValueAtTime(0.65, now + 0.02);
+            subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+
+            subOsc.connect(subGain);
+            subGain.connect(audioCtx.destination);
+            subOsc.start(now);
+            subOsc.stop(now + 0.72);
+
+            // 2. Filtered noise blast & crackling debris
+            const bufferSize = Math.floor(audioCtx.sampleRate * 0.9);
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              const decay = Math.pow(1 - i / bufferSize, 1.4);
+              data[i] = (Math.random() * 2 - 1) * decay;
+            }
+
+            const noiseSource = audioCtx.createBufferSource();
+            noiseSource.buffer = noiseBuffer;
+
+            const blastFilter = audioCtx.createBiquadFilter();
+            blastFilter.type = "lowpass";
+            blastFilter.frequency.setValueAtTime(2800, now);
+            blastFilter.frequency.exponentialRampToValueAtTime(240, now + 0.85);
+
+            const blastGain = audioCtx.createGain();
+            blastGain.gain.setValueAtTime(0.001, now);
+            blastGain.gain.linearRampToValueAtTime(0.55, now + 0.025);
+            blastGain.gain.exponentialRampToValueAtTime(0.001, now + 0.88);
+
+            noiseSource.connect(blastFilter);
+            blastFilter.connect(blastGain);
+            blastGain.connect(audioCtx.destination);
+            noiseSource.start(now);
+            noiseSource.stop(now + 0.88);
+          } catch (err) {
+            // Silently ignore audio errors
+          }
+        }
+
+        /**
+         * Launches radial burst particles / shards from the center of the screen.
+         */
+        function launchExplosionShards() {
+          if (!confettiCanvas || !ctx) return;
+
+          if (confettiAnimationId) {
+            cancelAnimationFrame(confettiAnimationId);
+            confettiAnimationId = null;
+          }
+
+          confettiCanvas.width = window.innerWidth;
+          confettiCanvas.height = window.innerHeight;
+
+          const centerX = confettiCanvas.width / 2;
+          const centerY = confettiCanvas.height / 2;
+          const shardColors = ["#fef08a", "#fb7185", "#e11d48", "#f97316", "#a855f7", "#38bdf8", "#ffffff"];
+
+          const shards = Array.from({ length: 140 }, (_, i) => {
+            const angle = (Math.PI * 2 * i) / 140 + (Math.random() - 0.5) * 0.18;
+            const speed = Math.random() * 14 + 5;
+            return {
+              x: centerX,
+              y: centerY,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 2.5,
+              size: Math.random() * 11 + 5,
+              color: shardColors[Math.floor(Math.random() * shardColors.length)],
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.28,
+              alpha: 1,
+              gravity: 0.28
+            };
+          });
+
+          const startTime = performance.now();
+          const duration = 950;
+
+          function animateShards(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            shards.forEach((s) => {
+              s.x += s.vx;
+              s.y += s.vy;
+              s.vy += s.gravity;
+              s.vx *= 0.975;
+              s.rot += s.vRot;
+              s.alpha = Math.max(0, 1 - progress);
+
+              ctx.save();
+              ctx.globalAlpha = s.alpha;
+              ctx.translate(s.x, s.y);
+              ctx.rotate(s.rot);
+              ctx.fillStyle = s.color;
+              ctx.beginPath();
+              ctx.moveTo(0, -s.size);
+              ctx.lineTo(s.size * 0.75, s.size * 0.65);
+              ctx.lineTo(-s.size * 0.75, s.size * 0.45);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            });
+
+            if (progress < 1) {
+              confettiAnimationId = requestAnimationFrame(animateShards);
+            } else {
+              ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+              confettiAnimationId = null;
+            }
+          }
+
+          confettiAnimationId = requestAnimationFrame(animateShards);
+        }
+
+        /**
+         * Resets all screens, animations, and timers back to the initial password screen.
+         */
+        function resetToPasswordScreen() {
+          clearAutoResetTimer();
+          stopBirthdayMusic();
+          stopConfetti();
+
+          if (typewriterTimer) {
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+          }
+
+          isEnvelopeOpening = false;
+          isExploding = false;
+
+          if (cardArticle) {
+            cardArticle.classList.remove("card-blast-away");
+          }
+          cardModal.classList.add("hidden");
+          cardModal.classList.remove("flex");
+
+          envelope.classList.remove("opening", "opened");
+          screen2.classList.add("screen-hidden");
+
+          // Restore clean initial password lock screen state
+          swordCatAlert.classList.add("hidden");
+          swordCatAlert.classList.remove("guard-cat-active", "guard-cat-shake");
+          lockHeader.classList.remove("hidden");
+          passwordError.classList.add("hidden");
+          passwordInput.value = "";
+          passwordScreen.classList.remove("screen-hidden");
+        }
+
+        /**
+         * Triggers the 12-second explosion burst, sound, music stop, and return to password screen.
+         */
+        function triggerAutoExplosionReset() {
+          if (isExploding) return;
+          isExploding = true;
+          clearAutoResetTimer();
+          stopBirthdayMusic();
+
+          playExplosionBurstSound();
+          launchExplosionShards();
+
+          if (explosionFlashEl) {
+            explosionFlashEl.classList.remove("active");
+            void explosionFlashEl.offsetWidth;
+            explosionFlashEl.classList.add("active");
+          }
+
+          if (explosionShockwaveEl) {
+            explosionShockwaveEl.classList.remove("active");
+            void explosionShockwaveEl.offsetWidth;
+            explosionShockwaveEl.classList.add("active");
+          }
+
+          if (cardArticle) {
+            cardArticle.classList.remove("card-blast-away");
+            void cardArticle.offsetWidth;
+            cardArticle.classList.add("card-blast-away");
+          }
+
+          setTimeout(() => {
+            resetToPasswordScreen();
+          }, 750);
+        }
+
+        /**
+         * Starts the 12-second countdown when the final birthday card opens.
+         */
+        function startAutoResetCountdown() {
+          clearAutoResetTimer();
+          isExploding = false;
+
+          let remaining = AUTO_RESET_SECONDS;
+          if (autoResetCountdownEl) {
+            autoResetCountdownEl.textContent = `${remaining}s`;
+          }
+
+          countdownIntervalId = setInterval(() => {
+            remaining -= 1;
+            if (autoResetCountdownEl) {
+              autoResetCountdownEl.textContent = `${Math.max(0, remaining)}s`;
+            }
+            if (remaining <= 0) {
+              clearInterval(countdownIntervalId);
+              countdownIntervalId = null;
+            }
+          }, 1000);
+
+          autoResetTimeoutId = setTimeout(() => {
+            triggerAutoExplosionReset();
+          }, AUTO_RESET_SECONDS * 1000);
+        }
+
+        /**
+         * Triggers the delivery cat running animation and meow sound.
+         */
+        function startCatEntrance() {
+          catStage.classList.remove("cat-stage-enter", "cat-settled");
+          void catStage.offsetWidth;
+          catStage.classList.add("cat-stage-enter");
+          playCuteMeowSound();
+
+          setTimeout(() => {
+            catStage.classList.add("cat-settled");
+          }, 1150);
+        }
+
+        // Password verification handler
+        passwordForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          unlockAudioContext();
+
+          const entered = (passwordInput.value || "").trim();
+          if (entered === SECRET_PASSWORD) {
+            // Hide angry sword cat if visible and transition to delivery cat
+            swordCatAlert.classList.add("hidden");
+            lockHeader.classList.remove("hidden");
+            passwordError.classList.add("hidden");
+            passwordScreen.classList.add("screen-hidden");
+            screen2.classList.remove("screen-hidden");
+            startCatEntrance();
+          } else {
+            // Summon the fierce sword-wielding guard cat!
+            lockHeader.classList.add("hidden");
+            const wasAlreadyVisible = !swordCatAlert.classList.contains("hidden");
+            swordCatAlert.classList.remove("hidden");
+
+            swordCatAlert.classList.remove("guard-cat-active", "guard-cat-shake");
+            void swordCatAlert.offsetWidth;
+            swordCatAlert.classList.add(wasAlreadyVisible ? "guard-cat-shake" : "guard-cat-active");
+
+            // Re-trigger sword slash SVG animation
+            if (swordCatVisual) {
+              swordCatVisual.classList.remove("guard-cat-active", "guard-cat-shake");
+              void swordCatVisual.offsetWidth;
+              swordCatVisual.classList.add(wasAlreadyVisible ? "guard-cat-shake" : "guard-cat-active");
+            }
+
+            playAngrySwordCatSound();
+
+            passwordError.classList.remove("hidden");
+            passwordInput.classList.remove("shake-error");
+            void passwordInput.offsetWidth;
+            passwordInput.classList.add("shake-error");
+            passwordInput.value = "";
+            passwordInput.focus();
+          }
+        });
+
+        /**
+         * Stops any currently scheduled melody notes or MP3 playback.
+         */
+        function stopBirthdayMusic() {
+          songTimeouts.forEach((id) => clearTimeout(id));
+          songTimeouts = [];
+          if (birthdaySongAudio) {
+            birthdaySongAudio.pause();
+            birthdaySongAudio.currentTime = 0;
+          }
+        }
+
+        /**
+         * Plays Be.mp3, with a sweet fallback melody ("Upandinaya Ada Obage") if Be.mp3 isn't loaded.
+         */
+        function playBirthdaySong() {
+          stopBirthdayMusic();
+
+          if (birthdaySongAudio && birthdaySongAudio.getAttribute("src")) {
+            birthdaySongAudio.play().catch(() => {
+              playFallbackMelody();
+            });
+          } else {
+            playFallbackMelody();
+          }
+        }
+
+        /**
+         * Fallback music-box melody ("Upandinaya Ada Obage") if Be.mp3 is unavailable.
+         */
+        function playFallbackMelody() {
+          try {
+            const audioCtx = unlockAudioContext();
+            if (!audioCtx) return;
+
+            const notes = [
+              { f: 392.0, d: 0.35 }, { f: 440.0, d: 0.35 }, { f: 493.88, d: 0.45 },
+              { f: 523.25, d: 0.45 }, { f: 493.88, d: 0.35 }, { f: 440.0, d: 0.55 },
+              { f: 392.0, d: 0.35 }, { f: 440.0, d: 0.35 }, { f: 493.88, d: 0.45 },
+              { f: 587.33, d: 0.50 }, { f: 523.25, d: 0.70 },
+              { f: 523.25, d: 0.35 }, { f: 587.33, d: 0.35 }, { f: 659.25, d: 0.50 },
+              { f: 587.33, d: 0.40 }, { f: 523.25, d: 0.40 }, { f: 493.88, d: 0.60 },
+              { f: 440.0, d: 0.35 }, { f: 493.88, d: 0.35 }, { f: 523.25, d: 0.50 },
+              { f: 440.0, d: 0.45 }, { f: 392.0, d: 0.85 }
+            ];
+
+            let offset = 0.05;
+            notes.forEach((n) => {
+              const tId = setTimeout(() => {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(n.f, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.22, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + n.d);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + n.d);
+              }, offset * 1000);
+
+              songTimeouts.push(tId);
+              offset += n.d * 0.92;
+            });
+          } catch (err) {
+            // Silently ignore audio errors
+          }
+        }
+
+        /**
+         * Types out the birthday wish character by character.
+         */
+        function startTypewriterWish() {
+          if (typewriterTimer) {
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+          }
+
+          const fullText = wishMessageEl.getAttribute("data-wish") || "";
+          wishMessageEl.textContent = "";
+          wishSignatureEl.classList.remove("opacity-100");
+          wishSignatureEl.classList.add("opacity-0");
+
+          const cursor = document.createElement("span");
+          cursor.className = "typewriter-cursor";
+          wishMessageEl.appendChild(cursor);
+
+          let idx = 0;
+          typewriterTimer = setInterval(() => {
+            if (idx < fullText.length) {
+              cursor.insertAdjacentText("beforebegin", fullText.charAt(idx));
+              idx++;
+            } else {
+              clearInterval(typewriterTimer);
+              typewriterTimer = null;
+              wishSignatureEl.classList.remove("opacity-0");
+              wishSignatureEl.classList.add("opacity-100");
+            }
+          }, 34);
+        }
+
+        /**
+         * Launches celebratory confetti across the screen.
+         */
+        function launchConfetti() {
+          if (confettiAnimationId) {
+            cancelAnimationFrame(confettiAnimationId);
+          }
+
+          confettiCanvas.width = window.innerWidth;
+          confettiCanvas.height = window.innerHeight;
+
+          const colors = ["#e11d48", "#fb7185", "#f59e0b", "#10b981", "#3b82f6", "#a855f7"];
+          const particles = Array.from({ length: 130 }, () => ({
+            x: Math.random() * confettiCanvas.width,
+            y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+            w: Math.random() * 10 + 5,
+            h: Math.random() * 6 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            vy: Math.random() * 3 + 2.2,
+            vx: Math.random() * 1.6 - 0.8,
+            rot: Math.random() * Math.PI * 2,
+            vRot: Math.random() * 0.14 - 0.07
+          }));
+
+          function render() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            particles.forEach((p) => {
+              p.y += p.vy;
+              p.x += p.vx;
+              p.rot += p.vRot;
+
+              if (p.y > confettiCanvas.height + 15) {
+                p.y = -15;
+                p.x = Math.random() * confettiCanvas.width;
+              }
+
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              ctx.restore();
+            });
+            confettiAnimationId = requestAnimationFrame(render);
+          }
+
+          render();
+        }
+
+        /**
+         * Opens the envelope flap, slides the letter out, and reveals the birthday card.
+         */
+        function handleEnvelopeOpen() {
+          if (isEnvelopeOpening) return;
+          isEnvelopeOpening = true;
+          unlockAudioContext();
+
+          envelope.classList.add("opening");
+
+          setTimeout(() => {
+            envelope.classList.add("opened");
+          }, 450);
+
+          setTimeout(() => {
+            if (cardArticle) {
+              cardArticle.classList.remove("card-blast-away");
+            }
+            cardModal.classList.remove("hidden");
+            cardModal.classList.add("flex");
+            launchConfetti();
+            startTypewriterWish();
+            playBirthdaySong();
+            startAutoResetCountdown();
+          }, 1050);
+        }
+
+        envelope.addEventListener("click", handleEnvelopeOpen);
+        envelope.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleEnvelopeOpen();
+          }
+        });
+
+        meowReplayBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          playCuteMeowSound();
+        });
+
+        musicToggleBtn.addEventListener("click", () => {
+          playBirthdaySong();
+        });
+
+        closeCardBtn.addEventListener("click", () => {
+          clearAutoResetTimer();
+          cardModal.classList.add("hidden");
+          cardModal.classList.remove("flex");
+          if (cardArticle) {
+            cardArticle.classList.remove("card-blast-away");
+          }
+          stopBirthdayMusic();
+          stopConfetti();
+          isEnvelopeOpening = false;
+          isExploding = false;
+        });
+
+        replayBtn.addEventListener("click", () => {
+          clearAutoResetTimer();
+          stopBirthdayMusic();
+          stopConfetti();
+          if (typewriterTimer) {
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+          }
+
+          if (cardArticle) {
+            cardArticle.classList.remove("card-blast-away");
+          }
+          cardModal.classList.add("hidden");
+          cardModal.classList.remove("flex");
+          envelope.classList.remove("opening", "opened");
+          isEnvelopeOpening = false;
+          isExploding = false;
+          startCatEntrance();
+        });
+
+        window.addEventListener("resize", () => {
+          if (confettiCanvas) {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+          }
+        });
+      } catch (err) {
+        console.error("Birthday surprise initialization error:", err);
+      }
+    })();
+  </script>
+</body>
+</html>
